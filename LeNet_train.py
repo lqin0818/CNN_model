@@ -3,7 +3,7 @@ import torch.nn as nn
 import torchvision
 import torchvision.transforms as transforms
 import torch.optim as optim # optimizer
-from CNN_model.LeNet import LeNet
+from LeNet import LeNet
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -13,13 +13,13 @@ import numpy as np
 transform = transforms.Compose([transforms.ToTensor(),transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 # Create training set: download CIFAR10 training dataset, set download to True to auto-download when running;
 # if you already have the dataset, set download to False
-trainset = torchvision.datasets.CIFAR10(root='../data', train=True,download=False, transform=transform)
+trainset = torchvision.datasets.CIFAR10(root='../data', train=True,download=True, transform=transform)
 # Use DataLoader to create a dataset generator; shuffle controls whether to shuffle data, batch_size is samples per iteration
 # num_workers is number of processes for data loading; 0 means no multi-processing
 trainloader = torch.utils.data.DataLoader(trainset, batch_size=4,shuffle=True, num_workers=0)
 
 # Similarly, create test set
-testset = torchvision.datasets.CIFAR10(root='../data', train=False,download=False, transform=transform)
+testset = torchvision.datasets.CIFAR10(root='../data', train=False,download=True, transform=transform)
 testloader = torch.utils.data.DataLoader(testset, batch_size=4,shuffle=True, num_workers=0)
 
 # Randomly read 4 images from the training set and display them
@@ -41,7 +41,7 @@ def img_show(image):
 # next() returns the next item from the iterator
 # next() is used with iter() to create the iterator
 dataiter = iter(trainloader)
-images, labels = dataiter.next()
+images, labels = next(dataiter)
 
 # Display images
 # torchvision.utils.make_grid() concatenates multiple images
