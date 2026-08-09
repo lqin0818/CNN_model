@@ -14,7 +14,7 @@ classes = ('plane', 'car', 'bird', 'cat','deer', 'dog', 'frog', 'horse', 'ship',
 model = LeNet()
 model.load_state_dict(torch.load('LeNet.pth'))
 
-image = Image.open('../images/predict_1.jpg')
+image = Image.open('predict_1.jpg')
 image = transform(image)  # [C, H, W]
 # PyTorch networks expect input format [batch, channel, height, width], so we add a dimension here
 image = torch.unsqueeze(image, dim=0)  # [N, C, H, W]
