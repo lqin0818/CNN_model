@@ -16,11 +16,11 @@ transform = transforms.Compose([transforms.ToTensor(),transforms.Normalize((0.5,
 trainset = torchvision.datasets.CIFAR10(root='../data', train=True,download=True, transform=transform)
 # Use DataLoader to create a dataset generator; shuffle controls whether to shuffle data, batch_size is samples per iteration
 # num_workers is number of processes for data loading; 0 means no multi-processing
-trainloader = torch.utils.data.DataLoader(trainset, batch_size=4,shuffle=True, num_workers=0)
+trainloader = torch.utils.data.DataLoader(trainset, batch_size=4,shuffle=True, num_workers=4)
 
 # Similarly, create test set
 testset = torchvision.datasets.CIFAR10(root='../data', train=False,download=True, transform=transform)
-testloader = torch.utils.data.DataLoader(testset, batch_size=4,shuffle=True, num_workers=0)
+testloader = torch.utils.data.DataLoader(testset, batch_size=4,shuffle=True, num_workers=4)
 
 # Randomly read 4 images from the training set and display them
 classes = ('plane', 'car', 'bird', 'cat','deer', 'dog', 'frog', 'horse', 'ship', 'truck')
