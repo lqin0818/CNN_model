@@ -1,7 +1,7 @@
 import torch
 import torchvision.transforms as transforms
 from PIL import Image
-from CNN_model.LeNet import LeNet
+from LeNet import LeNet
 
 transform = transforms.Compose(
     [transforms.Resize((32, 32)),
