@@ -36,6 +36,7 @@ def img_show(image):
     # Use np.transpose() to change the axis order of the multi-dimensional array
     plt.imshow(np.transpose(image_np, (1, 2, 0)))
     plt.show()
+    plt.savefig('samples.png')
 
 # Randomly get some training images
 # next() returns the next item from the iterator
